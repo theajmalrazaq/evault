@@ -5,15 +5,12 @@ import {
   FileLock2,
   Users,
   Activity,
-  ShieldCheck,
   LogOut,
   Menu,
   X,
-  Lock,
-  Unlock,
 } from "lucide-react";
 
-export type VaultSection = "vault" | "shared" | "audit" | "architecture";
+export type VaultSection = "vault" | "shared" | "audit";
 
 interface VaultSidebarProps {
   user: {
@@ -31,7 +28,6 @@ interface VaultSidebarProps {
 
 export function VaultSidebar({
   user,
-  privateKeyUnlocked,
   activeSection,
   onSelectSection,
   ownedCount,
@@ -64,11 +60,6 @@ export function VaultSidebar({
       name: "Audit & Integrity",
       icon: <Activity size={20} />,
       adminOnly: true,
-    },
-    {
-      id: "architecture",
-      name: "Security Design",
-      icon: <ShieldCheck size={20} />,
     },
   ];
 
@@ -111,7 +102,7 @@ export function VaultSidebar({
             <div>
               <span className="font-bold text-lg tracking-tight">eVault</span>
               <span className="block text-[10px] text-white/50 -mt-1">
-                SDMS · CS3002
+                Document Vault
               </span>
             </div>
           </div>
@@ -121,34 +112,6 @@ export function VaultSidebar({
           >
             <X size={18} />
           </button>
-        </div>
-
-        {/* User Info */}
-        <div className="p-4 border-b border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#7C5DF9]/20 border border-[#7C5DF9]/30 flex items-center justify-center text-[#7C5DF9] font-bold shrink-0">
-              {user.name.charAt(0).toUpperCase() || "U"}
-            </div>
-            <div className="min-w-0">
-              <div className="font-medium truncate">{user.name}</div>
-              <div className="text-xs text-white/60 truncate">{user.email}</div>
-            </div>
-          </div>
-          <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-white/70 font-mono">
-              {user.role}
-            </span>
-            <span
-              className={`flex items-center gap-1 px-2 py-0.5 rounded-lg border font-mono ${
-                privateKeyUnlocked
-                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
-                  : "bg-amber-500/10 border-amber-500/30 text-amber-400"
-              }`}
-            >
-              {privateKeyUnlocked ? <Unlock size={12} /> : <Lock size={12} />}
-              {privateKeyUnlocked ? "Unlocked" : "Locked"}
-            </span>
-          </div>
         </div>
 
         {/* Navigation Links */}
@@ -191,13 +154,22 @@ export function VaultSidebar({
           </ul>
         </nav>
 
-        {/* Logout Button */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10">
+        {/* User Info & Logout */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10 flex flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#7C5DF9]/20 border border-[#7C5DF9]/30 flex items-center justify-center text-[#7C5DF9] font-bold shrink-0">
+              {user.name.charAt(0).toUpperCase() || "U"}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="font-medium text-sm truncate">{user.name}</div>
+              <div className="text-xs text-white/60 truncate">{user.email}</div>
+            </div>
+          </div>
           <button
             onClick={onLogout}
-            className="flex items-center gap-3 px-3 py-2.5 w-full rounded-xl text-red-400 hover:bg-red-500/10 transition-colors border border-transparent hover:border-red-500/20 cursor-pointer"
+            className="flex items-center gap-3 px-3 py-2 w-full rounded-xl text-red-400 hover:bg-red-500/10 transition-colors border border-transparent hover:border-red-500/20 cursor-pointer text-sm"
           >
-            <LogOut size={20} />
+            <LogOut size={18} />
             <span>Logout</span>
           </button>
         </div>

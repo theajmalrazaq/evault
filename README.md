@@ -1,30 +1,32 @@
-# eVault — Secure Document Management System
+# eVault
 
-**CS3002 Information Security Semester Project**
+Document management system built with Next.js 16, TypeScript, Tailwind CSS, and Node.js `node:sqlite` for the CS3002 Information Security project.
 
-eVault is a zero-knowledge, envelope-encrypted document management system built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Node.js `node:sqlite`**.
+## How it works
 
-## Security Architecture
+### Encryption and storage
+Each file is encrypted in the browser with a random 256-bit AES-256-GCM key and a 96-bit IV before it leaves the device. The encrypted bytes are saved under `storage/blobs/<uuid>.enc` with random UUIDv4 filenames, while metadata lives separately in `data/sdms.db`.
 
-- **Client-Side Envelope Encryption**: Every document is encrypted in the browser with a fresh 256-bit **AES-256-GCM** Data Encryption Key (DEK) and 96-bit random IV.
-- **Zero-Knowledge Key Management**: Each user owns an **RSA-OAEP-2048 (SHA-256)** keypair; the private key is wrapped client-side using **PBKDF2-SHA256** (600,000 iterations) + AES-256-GCM.
-- **Storage Separation**: Encrypted blobs are stored as random UUID files in `storage/blobs/<uuid>.enc`, separated from SQLite metadata in `data/sdms.db`.
-- **Hybrid RBAC + DAC & Least Privilege**: Server-side session verification (`scrypt` + SHA-256-hashed `HttpOnly` cookies) and per-document `OWNER` / `EDITOR` / `VIEWER` checks. Admins cannot decrypt other users' confidential documents.
-- **Permission Revocation & Key Wipe**: Revoking access sets `revoked_at` and destroys the recipient's wrapped DEK.
-- **Tamper-Evident Audit Trail**: Security events are hash-chained (`prev_hash -> entry_hash` via SHA-256) and verifiable from the Admin Audit console.
+### Keys and access control
+Every user gets an RSA-OAEP-2048 keypair generated in the browser via WebCrypto. The private key is encrypted with a key derived from the user's password using PBKDF2-SHA256 (600,000 iterations) before being stored. Because the server never sees plaintext passwords or private keys, even an `ADMIN` cannot decrypt another user's files. Resetting a forgotten password issues a new keypair and clears all active sessions.
 
-## Setup & Running
+Passwords are hashed on the server with `crypto.scryptSync` and checked with `crypto.timingSafeEqual`. Sessions use 256-bit random tokens hashed with SHA-256 and stored in `HttpOnly`, `SameSite=Lax` cookies. Document routes check `OWNER`, `EDITOR`, and `VIEWER` permissions on every request. Revoking a share marks `revoked_at` and wipes the recipient's wrapped key.
+
+### Integrity and audit logs
+Both AES-GCM authentication tags and SHA-256 hashes (for plaintext and ciphertext) are checked to catch file tampering (`409 INTEGRITY_FAILURE`). Security events (`USER_REGISTER`, `USER_LOGIN`, `LOGIN_FAILED`, `DOC_UPLOAD`, `DOC_DOWNLOAD`, `DOC_SHARE`, `DOC_REVOKE`, `ACCESS_DENIED`, `INTEGRITY_FAILURE`, `PASSWORD_RESET_*`) are written to a SHA-256 hash chain (`prev_hash` to `entry_hash`) so modified or deleted rows are caught during verification.
+
+## Setup
 
 ```bash
 bun install
 bun run dev
 ```
 
-Open `http://localhost:3000`. The first registered account is automatically assigned the `ADMIN` role.
+Open `http://localhost:3000`. The first account registered becomes `ADMIN`.
 
-## Security Testing
+## Security tests
 
-Run the automated adversarial test suite covering all 7 Part 3 scenarios (unauthorized access, IDOR, storage exposure, outside ciphertext modification, privilege misuse, permission revocation, and SQLite audit tampering):
+Run the Vitest suite covering unauthorized access, IDOR, storage exposure, ciphertext tampering, privilege misuse, permission revocation, and audit-log tampering:
 
 ```bash
 bun run test:security

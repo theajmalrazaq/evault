@@ -99,7 +99,6 @@ const SECTION_TITLES: Record<VaultSection, string> = {
   vault: "My Encrypted Vault",
   shared: "Shared With Me",
   audit: "Audit Trail & Integrity",
-  architecture: "Security Architecture",
 };
 
 export function Dashboard() {
@@ -422,7 +421,7 @@ export function Dashboard() {
                 {SECTION_TITLES[section]}
               </h1>
               <p className="text-sm text-white/60 mt-1">
-                Zero-knowledge AES-256-GCM &amp; RSA-OAEP-2048 document vault
+                Files are encrypted in your browser before upload
               </p>
             </div>
             <button
@@ -557,9 +556,9 @@ export function Dashboard() {
                     Owned Encrypted Documents
                   </h2>
                   <p className="text-xs text-white/60 mt-0.5">
-                    Stored as random UUID blobs in{" "}
+                    Stored as encrypted files in{" "}
                     <code className="text-[#7C5DF9]">storage/blobs/</code>,
-                    separated from SQLite metadata.
+                    separate from SQLite metadata.
                   </p>
                 </div>
               </div>
@@ -669,8 +668,7 @@ export function Dashboard() {
                   Documents Shared With You
                 </h2>
                 <p className="text-xs text-white/60 mt-0.5">
-                  Enforced server-side via DAC and cryptographically via your
-                  RSA-wrapped DEK.
+                  Files other users have shared with your account.
                 </p>
               </div>
 
@@ -753,8 +751,8 @@ export function Dashboard() {
                     Hash-Chained Audit Trail
                   </h2>
                   <p className="text-xs text-white/60 mt-0.5">
-                    Every record is linked via SHA-256(record || prev_hash).
-                    Admins cannot read user document contents.
+                    Each entry is hash-linked to the previous one. Admins can
+                    audit activity without reading document contents.
                   </p>
                 </div>
                 <button
@@ -841,63 +839,6 @@ export function Dashboard() {
                     ))}
                   </tbody>
                 </table>
-              </div>
-            </div>
-          )}
-
-          {/* Section: Security Architecture */}
-          {section === "architecture" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                <h3 className="font-semibold text-base text-white mb-2">
-                  1. Envelope Encryption &amp; Storage Separation
-                </h3>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  Each document is encrypted in the browser using a fresh
-                  256-bit <strong>AES-256-GCM</strong> Data Encryption Key (DEK)
-                  and 96-bit random IV. Ciphertext blobs are stored in{" "}
-                  <code className="text-[#7C5DF9]">
-                    storage/blobs/&lt;uuid&gt;.enc
-                  </code>{" "}
-                  with random UUIDv4 filenames, separated from SQLite metadata.
-                </p>
-              </div>
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                <h3 className="font-semibold text-base text-white mb-2">
-                  2. Zero-Knowledge Key Management
-                </h3>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  Each user owns an <strong>RSA-OAEP-2048</strong> keypair.
-                  Their private key is wrapped client-side via{" "}
-                  <strong>PBKDF2-SHA256</strong> (600,000 iterations). Even an{" "}
-                  <strong>ADMIN</strong> cannot read confidential user
-                  documents (Principle of Least Privilege).
-                </p>
-              </div>
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                <h3 className="font-semibold text-base text-white mb-2">
-                  3. Hybrid RBAC + DAC &amp; Revocation
-                </h3>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  Every API route validates HttpOnly SHA-256-hashed sessions and
-                  enforces document-level <strong>OWNER</strong> /{" "}
-                  <strong>EDITOR</strong> / <strong>VIEWER</strong> checks.
-                  Revoking access sets <code className="text-[#7C5DF9]">revoked_at</code>{" "}
-                  and destroys the recipient&apos;s wrapped DEK.
-                </p>
-              </div>
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6">
-                <h3 className="font-semibold text-base text-white mb-2">
-                  4. Integrity &amp; Tamper-Evident Audit Chain
-                </h3>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  Both <strong>AES-GCM auth tags</strong> and{" "}
-                  <strong>SHA-256</strong> hashes detect any storage
-                  modification before decryption. Audit logs form a
-                  cryptographic hash chain (
-                  <code className="text-[#7C5DF9]">prev_hash → entry_hash</code>
-                  ) to detect SQLite tampering or row deletion.
-                </p>
               </div>
             </div>
           )}

@@ -151,10 +151,10 @@ export function AuthScreen() {
           </h1>
           <p className="text-gray-400 mb-6 text-sm text-center">
             {mode === "login"
-              ? "Sign in to unlock your RSA-2048 private key"
+              ? "Sign in to unlock your documents"
               : mode === "register"
-                ? "Generates an AES-256-GCM + RSA-OAEP-2048 vault"
-                : "Rotates your password & RSA-2048 keypair"}
+                ? "Create an account with browser-side encryption"
+                : "Reset your password and generate a new key"}
           </p>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
@@ -288,9 +288,9 @@ export function AuthScreen() {
 
             {mode === "forgot" && (
               <p className="text-[11px] text-amber-300/80 bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5 leading-relaxed">
-                Zero-knowledge note: Resetting a forgotten password rotates your
-                RSA-2048 keypair. Files encrypted under a lost key cannot be
-                recovered by the server.
+                Resetting a forgotten password generates a new encryption key.
+                Files encrypted with your old key cannot be recovered by the
+                server.
               </p>
             )}
 
