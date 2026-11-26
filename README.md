@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# eVault — Secure Document Management System
 
-## Getting Started
+**CS3002 Information Security Semester Project**
 
-First, run the development server:
+eVault is a zero-knowledge, envelope-encrypted document management system built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Node.js `node:sqlite`**.
+
+## Security Architecture
+
+- **Client-Side Envelope Encryption**: Every document is encrypted in the browser with a fresh 256-bit **AES-256-GCM** Data Encryption Key (DEK) and 96-bit random IV.
+- **Zero-Knowledge Key Management**: Each user owns an **RSA-OAEP-2048 (SHA-256)** keypair; the private key is wrapped client-side using **PBKDF2-SHA256** (600,000 iterations) + AES-256-GCM.
+- **Storage Separation**: Encrypted blobs are stored as random UUID files in `storage/blobs/<uuid>.enc`, separated from SQLite metadata in `data/sdms.db`.
+- **Hybrid RBAC + DAC & Least Privilege**: Server-side session verification (`scrypt` + SHA-256-hashed `HttpOnly` cookies) and per-document `OWNER` / `EDITOR` / `VIEWER` checks. Admins cannot decrypt other users' confidential documents.
+- **Permission Revocation & Key Wipe**: Revoking access sets `revoked_at` and destroys the recipient's wrapped DEK.
+- **Tamper-Evident Audit Trail**: Security events are hash-chained (`prev_hash -> entry_hash` via SHA-256) and verifiable from the Admin Audit console.
+
+## Setup & Running
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. The first registered account is automatically assigned the `ADMIN` role.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Security Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the automated adversarial test suite covering all 7 Part 3 scenarios (unauthorized access, IDOR, storage exposure, outside ciphertext modification, privilege misuse, permission revocation, and SQLite audit tampering):
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+bun run test:security
+```

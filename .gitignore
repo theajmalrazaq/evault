@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SDMS runtime database & encrypted blob storage
+/data/
+/storage/
+
+# Local agent skill files
+/.agents/
+/skills-lock.json
