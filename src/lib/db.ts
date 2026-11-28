@@ -37,19 +37,6 @@ export function getDb(): DatabaseSync {
   return db;
 }
 
-export function resetDbForTests(): void {
-  if (dbInstance) {
-    try {
-      dbInstance.close();
-    } catch {
-      // ignore close errors during test teardown
-    }
-    dbInstance = null;
-    initializedPath = null;
-    initializedSchemaVersion = 0;
-  }
-}
-
 function initSchema(db: DatabaseSync): void {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
