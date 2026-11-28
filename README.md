@@ -1,38 +1,51 @@
 # eVault
 
-Document management system built with Next.js 16, TypeScript, Tailwind CSS, and Node.js `node:sqlite` for the CS3002 Information Security project.
+A secure document management system prototype for the CS3002 Information Security semester project. eVault uses Next.js 16, TypeScript, React, SQLite, and the browser Web Crypto API.
 
-## How it works
+## Features
 
-### Encryption and storage
-Each file is encrypted in the browser with a random 256-bit AES-256-GCM key and a 96-bit IV before it leaves the device. The encrypted bytes are saved under `storage/blobs/<uuid>.enc` with random UUIDv4 filenames, while metadata lives separately in `data/sdms.db`.
+- Encrypt documents in the browser with a per-document AES-256-GCM key before upload.
+- Wrap document keys for owners and authorized recipients with RSA-OAEP-2048.
+- Store SQLite metadata separately from UUID-named encrypted files.
+- Authenticate users with scrypt password hashes and hashed, expiring session tokens.
+- Enforce OWNER, EDITOR, and VIEWER permissions in document API routes.
+- Share documents with named users, optional expiry, and revocation.
+- Verify document hashes and record security events in a SHA-256-linked audit log.
 
-### Keys and access control
-Every user gets an RSA-OAEP-2048 keypair generated in the browser via WebCrypto. The private key is encrypted with a key derived from the user's password using PBKDF2-SHA256 (600,000 iterations) before being stored. Because the server stores only an scrypt hash of the password and never receives an unwrapped private key, even an `ADMIN` cannot decrypt another user's files. Resetting a forgotten password issues a new keypair and clears all active sessions.
+## Requirements
 
-Passwords are hashed on the server with `crypto.scryptSync` and checked with `crypto.timingSafeEqual`. Sessions use 256-bit random tokens hashed with SHA-256 and stored in `HttpOnly`, `SameSite=Lax` cookies. Document routes check `OWNER`, `EDITOR`, and `VIEWER` permissions on every request. Revoking a share marks `revoked_at` and wipes the recipient's wrapped key.
+- Node.js 20.9.0 or later
+- npm
 
-### Integrity and audit logs
-Both AES-GCM authentication tags and SHA-256 hashes (for plaintext and ciphertext) are checked to catch file tampering (`409 INTEGRITY_FAILURE`). Security events (`USER_REGISTER`, `USER_LOGIN`, `LOGIN_FAILED`, `DOC_UPLOAD`, `DOC_DOWNLOAD`, `DOC_SHARE`, `DOC_REVOKE`, `ACCESS_DENIED`, `INTEGRITY_FAILURE`, `PASSWORD_RESET_*`) are written to a SHA-256 hash chain (`prev_hash` to `entry_hash`) so modified or deleted rows are caught during verification.
-
-## Setup
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The first account registered becomes `ADMIN`.
+Open <http://localhost:3000>. The first account registered in a fresh database is assigned the `ADMIN` role.
 
-Runtime data is created in `data/sdms.db` and `storage/blobs/`; set `SDMS_DB_PATH` or `SDMS_STORAGE_DIR` to use other locations. Both folders are git-ignored, so the runtime database, encrypted files and keys are never committed.
+For a production build:
 
-## Project documentation
+```bash
+npm run build
+npm start
+```
 
-| Deliverable | File |
-|---|---|
-| Full project report (Parts 1–5) | [`23F-0524 23F-0506 23I-0818 IS Project.docx`](23F-0524%2023F-0506%2023I-0818%20IS%20Project.docx) |
-| Architecture and key-hierarchy diagrams | [`docs/diagrams/`](docs/diagrams/) |
-| Demonstration screenshots | [`docs/screenshots/`](docs/screenshots/) |
-| Non-secret test data and account notes | [`docs/test-data/`](docs/test-data/) |
+Run the linter with `npm run lint`.
 
-Submit the full project report and the application source ZIP. The diagrams, screenshots, and sample test PDF remain in the repository as supporting documentation and test evidence; they are not included in the application ZIP.
+## Runtime data
+
+By default, eVault creates its SQLite database at `data/sdms.db` and encrypted document files under `storage/blobs/`. Set `SDMS_DB_PATH` or `SDMS_STORAGE_DIR` to use other locations. These folders and local build/dependency files are excluded by `.gitignore` and are not part of the application ZIP.
+
+## Source layout
+
+- `src/app/api/auth/` — registration, login, logout, session lookup, and password reset
+- `src/app/api/documents/` — document upload, retrieval, update, deletion, sharing, and revocation
+- `src/app/api/admin/` — administrator audit and user-role endpoints
+- `src/components/` — authentication and vault interface
+- `src/lib/` — authentication, cryptography, access control, database, storage, and audit logic
+- `public/` — static assets
+
+The project report is submitted separately from the source ZIP. The ZIP includes the source code, configuration, static assets, lockfile, and this setup guide; it excludes ignored files and local runtime data.
