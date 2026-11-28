@@ -1,8 +1,0 @@
-FAKE TEST DATA - NOT A REAL DOCUMENT
-
-Internal memo: Q4 planning (fictional)
-From: Test User A
-To:   Test User B
-
-The numbers and names in this memo are invented. Use this file to test
-upload, client-side encryption, sharing and revocation in eVault.

@@ -24,7 +24,7 @@ bun run dev
 
 Open `http://localhost:3000`. The first account registered becomes `ADMIN`.
 
-`npm install` and `npm run dev` work too. Runtime data is created in `data/sdms.db` and `storage/blobs/`; set `SDMS_DB_PATH` or `SDMS_STORAGE_DIR` to use other locations. Both folders are git-ignored, so no real documents or keys are committed.
+`npm install` and `npm run dev` work too. Runtime data is created in `data/sdms.db` and `storage/blobs/`; set `SDMS_DB_PATH` or `SDMS_STORAGE_DIR` to use other locations. Both folders are git-ignored, so the runtime database, encrypted files and keys are never committed.
 
 ## Project documentation
 
@@ -35,7 +35,7 @@ Open `http://localhost:3000`. The first account registered becomes `ADMIN`.
 | Presentation | [`eVault_Presentation.pptx`](eVault_Presentation.pptx) |
 | Architecture and key-hierarchy diagrams | [`docs/diagrams/`](docs/diagrams/) |
 | Demonstration screenshots | [`docs/screenshots/`](docs/screenshots/) |
-| Fake test data and test-account guidance | [`docs/test-data/`](docs/test-data/) |
+| Test data used in the security tests (document and accounts) | [`docs/test-data/`](docs/test-data/) |
 
 ## Security tests
 
