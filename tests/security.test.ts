@@ -185,6 +185,15 @@ describe("CS3002 Part 3: Adversarial Security Scenarios", () => {
       { params: Promise.resolve({ id: aliceDocId }) }
     );
     expect(res.status).toBe(403);
+
+    const deniedEvent = getDb()
+      .prepare(
+        `SELECT action, status FROM audit_logs
+         WHERE actor_id = ? AND target_id = ? AND action = 'ACCESS_DENIED'
+         ORDER BY seq DESC LIMIT 1`
+      )
+      .get(bobId, aliceDocId) as { action: string; status: string } | undefined;
+    expect(deniedEvent).toEqual({ action: "ACCESS_DENIED", status: "DENIED" });
   });
 
   it("Scenario 2: Identifier manipulation (IDOR) is blocked", async () => {
@@ -260,6 +269,20 @@ describe("CS3002 Part 3: Adversarial Security Scenarios", () => {
       { params: Promise.resolve({ id: aliceDocId }) }
     );
     expect(delRes.status).toBe(403);
+
+    const viewerShareRes = await sharePost(
+      new Request(`http://localhost/api/documents/${aliceDocId}/share`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", cookie: bobCookie },
+        body: JSON.stringify({
+          recipientId: aliceId,
+          permission: "VIEWER",
+          wrappedDek: "controlled-test-value",
+        }),
+      }),
+      { params: Promise.resolve({ id: aliceDocId }) }
+    );
+    expect(viewerShareRes.status).toBe(403);
   });
 
   it("Scenario 6: Permission revocation immediately blocks access and wipes wrapped DEK", async () => {
@@ -328,5 +351,11 @@ describe("CS3002 Part 3: Adversarial Security Scenarios", () => {
     const after = verifyAuditChain();
     expect(after.valid).toBe(false);
     expect(after.brokenAtSeq).toBe(2);
+
+    db.prepare("DELETE FROM audit_logs WHERE seq = 2").run();
+
+    const afterDeletion = verifyAuditChain();
+    expect(afterDeletion.valid).toBe(false);
+    expect(afterDeletion.brokenAtSeq).toBe(3);
   });
 });
