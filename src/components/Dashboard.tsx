@@ -414,7 +414,6 @@ export function Dashboard() {
 
       <main className="lg:pl-64 pt-16 lg:pt-0 min-h-screen">
         <div className="max-w-7xl mx-auto p-6 md:p-8 flex flex-col gap-6">
-          {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
@@ -433,7 +432,6 @@ export function Dashboard() {
             </button>
           </div>
 
-          {/* Stat Cards (ZOGStore AdminPage style) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 flex items-center justify-between">
               <div>
@@ -510,7 +508,6 @@ export function Dashboard() {
             </div>
           </div>
 
-          {/* Key Locked Banner */}
           {!privateKey && (
             <div className="bg-amber-500/10 backdrop-blur-md border border-amber-500/30 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
@@ -547,7 +544,6 @@ export function Dashboard() {
             </div>
           )}
 
-          {/* Section: My Vault */}
           {section === "vault" && (
             <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden">
               <div className="p-5 border-b border-white/10 flex items-center justify-between">
@@ -660,7 +656,6 @@ export function Dashboard() {
             </div>
           )}
 
-          {/* Section: Shared With Me */}
           {section === "shared" && (
             <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden">
               <div className="p-5 border-b border-white/10">
@@ -742,7 +737,6 @@ export function Dashboard() {
             </div>
           )}
 
-          {/* Section: Audit & Integrity (Admin) */}
           {section === "audit" && user.role === "ADMIN" && (
             <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden">
               <div className="p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -845,7 +839,6 @@ export function Dashboard() {
         </div>
       </main>
 
-      {/* Upload Modal (ZOGStore modal style) */}
       {uploadOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
@@ -923,7 +916,6 @@ export function Dashboard() {
         </div>
       )}
 
-      {/* Share / Revoke Modal */}
       {shareDoc && (
         <div
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
@@ -1054,7 +1046,6 @@ export function Dashboard() {
         </div>
       )}
 
-      {/* Decrypt & Preview Modal */}
       {previewDoc && (
         <div
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"

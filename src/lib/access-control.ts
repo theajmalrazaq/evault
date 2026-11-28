@@ -28,11 +28,6 @@ export interface DocumentAccessResult {
   reason?: string;
 }
 
-/**
- * Enforces Discretionary Access Control (DAC) on every document operation.
- * Note: ADMIN role does NOT grant automatic read/write access to confidential
- * user documents (Principle of Least Privilege).
- */
 export function checkDocumentAccess(
   documentId: string,
   userId: string,

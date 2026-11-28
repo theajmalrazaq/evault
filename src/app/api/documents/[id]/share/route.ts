@@ -184,7 +184,7 @@ export async function DELETE(
       const body = await request.json();
       targetUserId = body.userId;
     } catch {
-      // ignore empty body
+      void 0;
     }
   }
 
@@ -195,7 +195,6 @@ export async function DELETE(
   const db = getDb();
   const nowIso = new Date().toISOString();
 
-  // Revoke permission AND wipe the wrapped DEK
   const result = db
     .prepare(
       `UPDATE document_permissions

@@ -66,7 +66,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // First user in the system becomes ADMIN; subsequent users are USER
     const countRow = db
       .prepare("SELECT COUNT(*) as cnt FROM users")
       .get() as { cnt: number };

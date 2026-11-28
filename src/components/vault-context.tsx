@@ -50,7 +50,7 @@ export function VaultProvider({ children }: { children: React.ReactNode }) {
           setKeyBundle(data.keyBundle);
         }
       } catch {
-        // ignore network error on initial check
+        void 0;
       } finally {
         if (active) setLoading(false);
       }

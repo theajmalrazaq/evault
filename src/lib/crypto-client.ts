@@ -1,11 +1,5 @@
 "use client";
 
-// Client-side WebCrypto primitives for Zero-Knowledge / Envelope Encryption:
-// - RSA-OAEP (2048-bit, SHA-256) for asymmetric DEK wrapping
-// - PBKDF2 (SHA-256, 600,000 iterations) for deriving KEK from user password
-// - AES-256-GCM for authenticated encryption of documents and user private keys
-// - SHA-256 for plaintext & ciphertext integrity verification
-
 const PBKDF2_ITERATIONS = 600_000;
 
 export function toBase64(bytes: Uint8Array | ArrayBuffer): string {
@@ -97,7 +91,6 @@ export async function generateUserKeypairAndWrap(
     pkcs8
   );
 
-  // Re-import private key as non-extractable for in-memory session use
   const nonExtractablePriv = await crypto.subtle.importKey(
     "pkcs8",
     pkcs8,
@@ -160,7 +153,6 @@ export async function encryptDocumentForUpload(
 ): Promise<EncryptedUploadPayload> {
   const plaintextSha256 = await sha256HexClient(plaintextBuffer);
 
-  // Generate fresh 256-bit DEK per document
   const dek = await crypto.subtle.generateKey(
     { name: "AES-GCM", length: 256 },
     true,

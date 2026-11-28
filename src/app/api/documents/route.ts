@@ -15,7 +15,6 @@ export async function GET(request: Request) {
   const db = getDb();
   const nowIso = new Date().toISOString();
 
-  // Owned documents
   const owned = db
     .prepare(
       `SELECT d.id, d.owner_id, u.name AS owner_name, u.email AS owner_email,
@@ -29,7 +28,6 @@ export async function GET(request: Request) {
     )
     .all(user.id);
 
-  // Shared documents (active, non-revoked, non-expired)
   const shared = db
     .prepare(
       `SELECT d.id, d.owner_id, u.name AS owner_name, u.email AS owner_email,

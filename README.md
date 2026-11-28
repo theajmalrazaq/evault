@@ -30,9 +30,9 @@ Runtime data is created in `data/sdms.db` and `storage/blobs/`; set `SDMS_DB_PAT
 
 | Deliverable | File |
 |---|---|
-| Full project report (Parts 1–5: design, threat model, storage, crypto and access-control design, tests, decision records) | [`Part_3_Security_Testing_Report.docx`](Part_3_Security_Testing_Report.docx) |
-| Security testing report (Part 3) | [`Part_3_Security_Testing_Report.docx`](Part_3_Security_Testing_Report.docx) |
-| Presentation | [`eVault_Presentation.pptx`](eVault_Presentation.pptx) |
+| Full project report (Parts 1–5) | [`23F-0524 23F-0506 23I-0818 IS Project.docx`](23F-0524%2023F-0506%2023I-0818%20IS%20Project.docx) |
 | Architecture and key-hierarchy diagrams | [`docs/diagrams/`](docs/diagrams/) |
 | Demonstration screenshots | [`docs/screenshots/`](docs/screenshots/) |
-| Test data used in the security tests (document and accounts) | [`docs/test-data/`](docs/test-data/) |
+| Non-secret test data and account notes | [`docs/test-data/`](docs/test-data/) |
+
+Submit the full project report and the application source ZIP. The diagrams, screenshots, and sample test PDF remain in the repository as supporting documentation and test evidence; they are not included in the application ZIP.

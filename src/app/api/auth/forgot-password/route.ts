@@ -28,7 +28,6 @@ export async function POST(request: Request) {
         .get(normalizedEmail) as { id: string; email: string } | undefined;
 
       if (!user) {
-        // Return generic success to prevent email enumeration
         return NextResponse.json({
           ok: true,
           message:
@@ -169,7 +168,6 @@ export async function POST(request: Request) {
         resetRow.id
       );
 
-      // Invalidate all existing sessions on password reset
       db.prepare("DELETE FROM sessions WHERE user_id = ?").run(user.id);
 
       recordAuditEvent({

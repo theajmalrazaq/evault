@@ -15,7 +15,6 @@ export function AuthScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // Forgot password state
   const [resetStep, setResetStep] = useState<"request" | "confirm">("request");
   const [resetToken, setResetToken] = useState("");
   const [demoTokenNotice, setDemoTokenNotice] = useState("");

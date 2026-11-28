@@ -69,7 +69,6 @@ export function VaultSidebar({
 
   return (
     <>
-      {/* Mobile Header Toggle */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 bg-black/80 backdrop-blur-md border-b border-white/10">
         <div className="flex items-center gap-2.5">
           <img src="/logo.svg" alt="eVault" className="h-7 w-auto" />
@@ -83,7 +82,6 @@ export function VaultSidebar({
         </button>
       </div>
 
-      {/* Sidebar matching ZOGStore AdminSidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 backdrop-blur-md text-white transform transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
@@ -95,7 +93,6 @@ export function VaultSidebar({
           backgroundBlendMode: "overlay",
         }}
       >
-        {/* Brand Header */}
         <div className="p-4 flex justify-between items-center border-b border-white/10">
           <div className="flex items-center gap-3">
             <img src="/logo.svg" alt="eVault" className="h-8 w-auto" />
@@ -114,7 +111,6 @@ export function VaultSidebar({
           </button>
         </div>
 
-        {/* Navigation Links */}
         <nav className="p-4">
           <ul className="flex flex-col gap-2">
             {visibleItems.map((item) => {
@@ -154,7 +150,6 @@ export function VaultSidebar({
           </ul>
         </nav>
 
-        {/* User Info & Logout */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10 flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-[#7C5DF9]/20 border border-[#7C5DF9]/30 flex items-center justify-center text-[#7C5DF9] font-bold shrink-0">

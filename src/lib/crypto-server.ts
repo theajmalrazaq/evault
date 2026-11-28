@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 
 const SCRYPT_KEYLEN = 64;
-const SCRYPT_COST = 16384; // N = 2^14
+const SCRYPT_COST = 16384;
 const SCRYPT_BLOCK_SIZE = 8;
 const SCRYPT_PARALLEL = 1;
 

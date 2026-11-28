@@ -115,7 +115,6 @@ export function verifyAuditChain(): AuditVerificationResult {
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
 
-    // Check sequence continuity (detects deleted rows in the middle)
     const expectedSeq = i + 1;
     if (row.seq !== expectedSeq && i === 0 && row.prev_hash !== "GENESIS") {
       return {
